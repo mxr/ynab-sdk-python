@@ -8,4 +8,7 @@ wget https://api.ynab.com/papi/open_api_spec.yaml -O ./open_api_spec.yaml
 echo "Running openapi-generator generate..."
 openapi-generator generate -i ./open_api_spec.yaml -g python  -t ./templates -c openapi-generator-config.yaml -o ./
 
+echo "Generating async API clients..."
+python scripts/generate_async.py
+
 echo "Success!"

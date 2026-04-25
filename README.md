@@ -49,6 +49,24 @@ with ynab.ApiClient(configuration) as api_client:
         print(plan.name) 
 ```
 
+Async clients are also available using the same operation names with `Async` class names:
+
+```python
+import ynab
+
+configuration = ynab.Configuration(
+    access_token = "b43439eaafe2_this_is_fake_b43439eaafe2"
+)
+
+async with ynab.AsyncApiClient(configuration) as api_client:
+    plans_api = ynab.AsyncPlansApi(api_client)
+    plans_response = await plans_api.get_plans()
+    plans = plans_response.data.budgets
+    
+    for plan in plans:
+        print(plan.name)
+```
+
 ## Methods
 
 Class | Method | Description
